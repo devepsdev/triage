@@ -58,7 +58,7 @@ Tres procesos, tres usuarios del sistema y una sola pieza con acceso a Docker:
 | `triage-mcp` | Hacer consultas de solo lectura por `lectura.sock` | Abrir `control.sock` ni salir de la máquina |
 | `triage-gestor` | Ejecutar una lista fija de operaciones en Docker, sin shell | Salir a la red |
 
-El bucle del agente está escrito a mano sobre el SDK oficial de MCP para Java, detrás de una interfaz de proveedor de modelo.
+El bucle del agente usa el SDK oficial de MCP para Java, detrás de una interfaz de proveedor de modelo.
 
 ## Límites
 
