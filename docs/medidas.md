@@ -89,22 +89,30 @@ El corrector no se tocó: sigue exigiendo citas literales, causa y remedio exact
 | `corte_tope` | 2 |
 | `sin_diagnostico` | 2 |
 
-## Captcha real (2026-12-19)
+## Captcha real (2026-11-09)
 
-El contador público de `/api/estado` marca 2 investigaciones en directo, las 2 acertadas. La API solo admite una
-investigación si Cloudflare valida el captcha (`Admision.comprobar`, 403 si no), y la batería no suma en ese contador:
-esas 2 las lanzaron visitantes que resolvieron el Turnstile real.
+La base de datos guarda solo las investigaciones lanzadas por la API; la batería no. Hay dos, las dos del 9 de noviembre:
+
+- 19:05 UTC, disco lleno: la investigación medida de arriba.
+- 20:45 UTC, la tienda da error 5xx: la prueba de Enrique desde la web, tras resolver el Turnstile real. Acierto, arreglo
+  aprobado y `remedio_verificado`. La API solo admite una investigación si Cloudflare valida el captcha
+  (`Admision.comprobar`, 403 si no).
+
+Hasta el 2026-12-19 no ha habido ninguna investigación de visitantes: el gasto diario de Triage es 0 todos los días desde
+entonces, y la consola de Mistral marca 5 llamadas y 0,01 EUR del 11 de noviembre al 19 de diciembre, ninguna de Triage.
 
 ## Gasto frente a la consola de Mistral (2026-12-19)
 
-| | Llamadas | Coste |
-|---|---|---|
-| Consola de Mistral, toda la organización, 8 a 10 de noviembre (UTC+1) | 1 310 | 0,20 EUR |
-| Triage, las dos baterías (150 grabaciones) más la investigación medida | 1 289 en las grabaciones, más las de esa investigación | 0,71 EUR |
+Del 8 al 10 de noviembre (UTC+1), toda la organización: 1 310 llamadas y 0,20 EUR. Triage contó 0,71 EUR por 1 289 llamadas
+de las baterías (sus 150 grabaciones) más las de la investigación medida. Las llamadas cuadran; el precio no.
 
-Las llamadas cuadran; el precio no. Triage cuenta unas 3,5 veces más de lo que cobra Mistral, así que sus topes de gasto
-quedan del lado seguro y las cifras de coste publicadas son un máximo, no lo pagado.
+| `mistral-small-2603` en la consola | Tokens | Precio | Coste |
+|---|---|---|---|
+| Entrada | 570,78 K | 0,13 EUR / M | 0,07 EUR |
+| Entrada en caché | 4,44 M | 0,01 EUR / M | 0,06 EUR |
+| Salida | 140,81 K | 0,51 EUR / M | 0,07 EUR |
 
-**Causa probable, sin confirmar:** Triage usa el precio completo de entrada y no aplica el descuento por entrada en caché
-(`V2__precio_mistral_small.sql`). En cada turno el agente reenvía la conversación anterior, que Mistral cobra más barata.
-Triage no guarda cuántos tokens fueron de caché, así que con sus datos no se puede demostrar.
+El 89 % de la entrada se sirvió desde la caché: en cada turno el agente reenvía la conversación anterior. Triage cobra
+toda la entrada a precio completo (`V2__precio_mistral_small.sql`): 5,01 M × 0,1275 + 140,81 K × 0,51 ≈ 0,71 EUR, justo lo
+que contó. Calcula unas 3,5 veces de más, así que sus topes de gasto quedan del lado seguro y las cifras de coste
+publicadas son un máximo, no lo pagado.
