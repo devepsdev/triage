@@ -89,7 +89,12 @@ El corrector no se tocó: sigue exigiendo citas literales, causa y remedio exact
 | `corte_tope` | 2 |
 | `sin_diagnostico` | 2 |
 
+## Captcha real (2026-12-19)
+
+El contador público de `/api/estado` marca 2 investigaciones en directo, las 2 acertadas. La API solo admite una
+investigación si Cloudflare valida el captcha (`Admision.comprobar`, 403 si no), y la batería no suma en ese contador:
+esas 2 las lanzaron visitantes que resolvieron el Turnstile real.
+
 ## Sin comprobar
 
-- El captcha real de Turnstile de principio a fin: lo tiene que resolver una persona.
 - El gasto contado por Triage frente a la consola de Mistral.
