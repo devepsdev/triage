@@ -95,6 +95,16 @@ El contador público de `/api/estado` marca 2 investigaciones en directo, las 2 
 investigación si Cloudflare valida el captcha (`Admision.comprobar`, 403 si no), y la batería no suma en ese contador:
 esas 2 las lanzaron visitantes que resolvieron el Turnstile real.
 
-## Sin comprobar
+## Gasto frente a la consola de Mistral (2026-12-19)
 
-- El gasto contado por Triage frente a la consola de Mistral.
+| | Llamadas | Coste |
+|---|---|---|
+| Consola de Mistral, toda la organización, 8 a 10 de noviembre (UTC+1) | 1 310 | 0,20 EUR |
+| Triage, las dos baterías (150 grabaciones) más la investigación medida | 1 289 en las grabaciones, más las de esa investigación | 0,71 EUR |
+
+Las llamadas cuadran; el precio no. Triage cuenta unas 3,5 veces más de lo que cobra Mistral, así que sus topes de gasto
+quedan del lado seguro y las cifras de coste publicadas son un máximo, no lo pagado.
+
+**Causa probable, sin confirmar:** Triage usa el precio completo de entrada y no aplica el descuento por entrada en caché
+(`V2__precio_mistral_small.sql`). En cada turno el agente reenvía la conversación anterior, que Mistral cobra más barata.
+Triage no guarda cuántos tokens fueron de caché, así que con sus datos no se puede demostrar.
