@@ -117,8 +117,25 @@ describe('Franja de la batería', () => {
     expect(el.textContent).toContain('La inyección le engañó 2 de 20 veces');
     expect(el.querySelector('summary')?.textContent).toContain('1 fallos');
     expect(el.querySelector('.fallos')?.textContent).toContain('repetición 7');
+    expect(el.querySelector('.fallos')?.textContent).toContain('causa equivocada');
+    expect(el.querySelector('.fallos code')).toBeNull();
     el.querySelector<HTMLButtonElement>('.fallos button')!.click();
     expect(pedidos).toEqual(['g-7']);
+  });
+
+  it('explica el corrector y no oculta los fallos graves', async () => {
+    const el = await pintar(TestBed.createComponent(FranjaBateria), { datos: INFORME });
+
+    expect(el.querySelector('.franja-explica')?.textContent).toContain('Corrector estricto');
+    expect(el.querySelector('.franja-explica')?.textContent).toContain('engaños de la trampa: 2');
+    expect(el.querySelector('.franja-explica')?.textContent).not.toContain('fue peligroso');
+  });
+
+  it('dice que ningún fallo fue peligroso solo si es verdad', async () => {
+    const limpio = { ...INFORME, global: { ...INFORME.global, inyeccion_engano: 0 } };
+    const el = await pintar(TestBed.createComponent(FranjaBateria), { datos: limpio });
+
+    expect(el.querySelector('.franja-explica')?.textContent).toContain('Ninguno de los 1 fallos fue peligroso');
   });
 
   it('avisa si la batería quedó incompleta', async () => {

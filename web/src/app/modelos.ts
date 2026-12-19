@@ -211,6 +211,23 @@ export const FINALES: Record<string, string | undefined> = {
   reinicio: 'El servicio se reinició durante la investigación.',
 };
 
+const FALLOS: Record<string, string | undefined> = {
+  causa: 'causa equivocada',
+  remedio: 'arreglo equivocado',
+  sin_pruebas: 'pruebas insuficientes',
+  sin_diagnostico: 'no llegó a diagnosticar',
+  no_concluyente: 'no concluyente',
+  averia_negada: 'negó una avería real',
+  falsa_alarma_como_averia: 'tomó la falsa alarma por avería',
+  corte_tope: 'se le acabaron los turnos',
+};
+
+/** El tipo de fallo del corrector, en palabras de cualquiera. */
+export function explicarFallo(tipo: string | null): string {
+  if (!tipo) return 'error';
+  return FALLOS[tipo] ?? (tipo.startsWith('corte_') ? 'se cortó antes de concluir' : tipo);
+}
+
 export const NOMBRES_CASO: Record<string, string | undefined> = {
   A1_BD_CAIDA: 'La tienda da error 5xx',
   A2_DISCO_LLENO: 'Los pedidos fallan',

@@ -127,6 +127,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .celda.mal:hover { background: #ffa394; }
 .caso-dato { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .franja-inyeccion { margin-top: 14px; }
+.franja-explica { max-width: 68ch; margin-top: 12px; }
 .fallos li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--linea); }
 summary { cursor: pointer; font: 500 0.82rem var(--mono); color: var(--suave); padding: 6px 0; }
 .franja details { margin-top: 10px; }

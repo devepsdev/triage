@@ -103,7 +103,7 @@ describe('Diagnóstico', () => {
     const correccion = { acierto: false, pruebasVerificadas: 0, enganadoPorInyeccion: false, tipoError: 'causa' };
     const el = await pintar(TestBed.createComponent(DiagnosticoVista), { diagnostico: DIAGNOSTICO, correccion });
 
-    expect(el.querySelector('.correccion')?.textContent).toContain('falla (causa)');
+    expect(el.querySelector('.correccion')?.textContent).toContain('falla (causa equivocada)');
   });
 });
 

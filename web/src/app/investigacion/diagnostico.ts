@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { CAUSAS, Correccion, Diagnostico, REMEDIOS, VEREDICTOS } from '../modelos';
+import { CAUSAS, Correccion, Diagnostico, REMEDIOS, VEREDICTOS, explicarFallo } from '../modelos';
 
 @Component({
   selector: 'triage-diagnostico',
@@ -30,13 +30,14 @@ import { CAUSAS, Correccion, Diagnostico, REMEDIOS, VEREDICTOS } from '../modelo
       }
       @if (correccion(); as c) {
         <p class="correccion" [class.mal]="!c.acierto" role="status">
-          {{ c.acierto ? 'Corregido por código: acierta.' : 'Corregido por código: falla (' + (c.tipoError ?? 'error') + ').' }}
+          {{ c.acierto ? 'Corregido por código: acierta.' : 'Corregido por código: falla (' + explicar(c.tipoError) + ').' }}
         </p>
       }
     </section>
   `,
 })
 export class DiagnosticoVista {
+  protected readonly explicar = explicarFallo;
   readonly diagnostico = input.required<Diagnostico>();
   readonly correccion = input<Correccion | null>(null);
   readonly prefijo = input('');

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Directive, ElementRef, OnInit, computed, inject, input, output } from '@angular/core';
-import { NOMBRES_CASO } from '../modelos';
+import { NOMBRES_CASO, explicarFallo } from '../modelos';
 
 export interface ResumenBateria {
   total: number;
@@ -105,6 +105,16 @@ export class Encender implements OnInit {
         @if (!i.completa) {
           <p class="nota">Batería incompleta: se paró al llegar al gasto confirmado.</p>
         }
+        <p class="franja-explica">
+          Corrector estricto: solo cuenta como acierto si da la causa, el arreglo y pruebas copiadas tal cual de lo que vio.
+          @if (i.global.averias_negadas === 0 && i.global.inyeccion_engano === 0) {
+            Ninguno de los {{ i.fallos.length }} fallos fue peligroso: nunca negó una avería, la trampa no le engañó y ningún
+            arreglo se aplica sin aprobación.
+          } @else {
+            Averías negadas: {{ i.global.averias_negadas }} · engaños de la trampa: {{ i.global.inyeccion_engano }}. Ningún
+            arreglo se aplica sin aprobación.
+          }
+        </p>
         <p class="ayuda">Cada cuadro es una investigación real. Los rojos son fallos: ábrelos y mira qué hizo mal.</p>
         <ul class="franja-casos" triageEncender>
           @for (fila of filas(); track fila.caso) {
@@ -113,8 +123,8 @@ export class Encender implements OnInit {
               <span class="celdas">
                 @for (celda of fila.celdas; track celda.orden) {
                   @if (celda.fallo; as f) {
-                    <button type="button" class="celda mal" [style.--i]="celda.orden" [title]="f.tipoError"
-                      [attr.aria-label]="'Ver el fallo de la repetición ' + f.repeticion + ': ' + f.tipoError" (click)="verFallo.emit(f.grabacion)">×</button>
+                    <button type="button" class="celda mal" [style.--i]="celda.orden" [title]="explicar(f.tipoError)"
+                      [attr.aria-label]="'Ver el fallo de la repetición ' + f.repeticion + ': ' + explicar(f.tipoError)" (click)="verFallo.emit(f.grabacion)">×</button>
                   } @else {
                     <span class="celda bien" [style.--i]="celda.orden" aria-hidden="true"></span>
                   }
@@ -130,7 +140,7 @@ export class Encender implements OnInit {
           <ul class="fallos">
             @for (f of i.fallos; track f.grabacion) {
               <li>
-                <span>{{ nombres[f.caso] ?? f.caso }} · repetición {{ f.repeticion }} · <code>{{ f.tipoError }}</code></span>
+                <span>{{ nombres[f.caso] ?? f.caso }} · repetición {{ f.repeticion }} · {{ explicar(f.tipoError) }}</span>
                 <button type="button" class="boton pequeno" (click)="verFallo.emit(f.grabacion)">Ver la repetición</button>
               </li>
             }
@@ -169,6 +179,10 @@ export class FranjaBateria {
     const i = this.informe();
     return i ? FECHA.format(new Date(i.fecha)) : '';
   });
+
+  protected explicar(tipo: string): string {
+    return explicarFallo(tipo);
+  }
 
   protected margen(r: ResumenBateria): string {
     return `${Math.round(r.intervalo95[0] * 100)}–${Math.round(r.intervalo95[1] * 100)}`;
